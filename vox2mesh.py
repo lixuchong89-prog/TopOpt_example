@@ -5,14 +5,16 @@ from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
 from skimage import measure
 
+import os
+os.makedirs("./results", exist_ok=True)
 
 ### load structure data using np.loadtxt
-op_str = # complete the code here
+op_str = np.loadtxt("./results/op_structure.txt")
 
 ### preprocessing the data
 
 ## 1. write down the purpose of the following sippet in your report
-th = 0.5 # set the density threshold
+th = 0.5 # set the density thresholdls results
 op_str[0,op_str[0,:]>th]=th
 op_str[-1,op_str[-1,:]>th]=th
 op_str[op_str[:,0]>th,0]=th

@@ -114,14 +114,21 @@ def main(nelx,nely,volfrac,penal,rmin,ft):
 		print("it.: {0} , obj.: {1:.3f} Vol.: {2:.3f}, ch.: {3:.3f}".format(\
 					loop,obj,(g+volfrac*nelx*nely)/(nelx*nely),change))
 		#plt.pause(0.01)
-	# Make sure the plot stays and that the shell remains	
+		# Make sure results folder exists
+	import os
+	os.makedirs("./results", exist_ok=True)
+
+	# Make sure the plot stays and that the shell remains
 	plt.show()
 	plt.savefig("./results/final_structure.jpg")
+
 	# save the optimized structured
-	op_structure = xPhys.reshape((nelx,nely)).T
+	op_structure = xPhys.reshape((nelx, nely)).T
 	# save op_structure to a file under results folder using np.savetxt
+	np.savetxt("./results/op_structure.txt", op_structure)
 
 	#raw_input("Press any key...")
+
 #element stiffness matrix
 def lk():
 	E=1
@@ -136,6 +143,7 @@ def lk():
 	[k[6], k[3], k[4], k[1], k[2], k[7], k[0], k[5]],
 	[k[7], k[2], k[1], k[4], k[3], k[6], k[5], k[0]] ]);
 	return (KE)
+
 # Optimality criterion
 def oc(nelx,nely,x,volfrac,dc,dv,g):
 	l1=0
@@ -152,7 +160,8 @@ def oc(nelx,nely,x,volfrac,dc,dv,g):
 		else:
 			l2=lmid
 	return (xnew,gt)
-# The real main driver    
+
+# The real main driver
 if __name__ == "__main__":
 	# Default input parameters
 	nelx=90
